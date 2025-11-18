@@ -94,12 +94,48 @@ export default function TabLayout() {
         }}
       />
 
+
+      <Tabs.Screen
+        name="menu"
+        options={{
+          headerTitle: 'Menu',
+          headerShown: false,
+
+          tabBarIcon: ({ color, focused }) => (
+            <AnimatedIcon
+              name={focused ? 'menu' : 'menu-outline'}
+              type="Ionicons"
+              focused={focused}
+              color={color}
+              activeColor={themeColors.tint}
+            />
+          ),
+        }}
+      />
+        {/* ❤️ FAVORITE */}
+      <Tabs.Screen
+        name="favorite"
+        options={{
+          headerTitle: "Favorites",
+          headerShown: false,
+          tabBarIcon: ({ color, focused }) => (
+            <AnimatedIcon
+              name={focused ? "heart" : "heart-outline"}
+              type="Ionicons"
+              focused={focused}
+              color={color}
+              activeColor={themeColors.tint}
+            />
+          ),
+        }}
+      />
       {/* 💬 MESSAGES */}
       <Tabs.Screen
         name="contact"
+
         options={{
-          title: 'Messages',
-          headerTitle: 'Messages',
+          headerShown: false,
+
           tabBarIcon: ({ color, focused }) => (
             <AnimatedIcon
               name={focused ? 'message-text' : 'message-text-outline'}
@@ -111,31 +147,14 @@ export default function TabLayout() {
           ),
         }}
       />
-<Tabs.Screen
-  name="menu"
-  options={{
-    title: 'Menu',
-    headerTitle: 'Menu',
-    tabBarIcon: ({ color, focused }) => (
-      <AnimatedIcon
-        name={focused ? 'menu' : 'menu-outline'}
-        type="Ionicons"
-        focused={focused}
-        color={color}
-        activeColor={themeColors.tint}
-      />
-    ),
-  }}
-/>
-
-
-
+    
       {/* 👤 PROFILE */}
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
           headerTitle: 'Profile',
+          headerShown: false,
+
           tabBarIcon: ({ color, focused }) => (
             <AnimatedIcon
               name={focused ? 'user-circle' : 'user-circle-o'}
@@ -148,7 +167,7 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
-    
+
   );
 }
 
@@ -172,8 +191,8 @@ function AnimatedIcon({ name, type, focused, color, activeColor }) {
     type === 'Ionicons'
       ? Ionicons
       : type === 'MaterialCommunityIcons'
-      ? MaterialCommunityIcons
-      : FontAwesome;
+        ? MaterialCommunityIcons
+        : FontAwesome;
 
   return (
     <Animated.View style={[styles.iconContainer, animatedStyle]}>

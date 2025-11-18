@@ -12,7 +12,12 @@ import {
   View,
 } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
-import { addTOCard, removefromcard } from "./redux/action";
+import {
+  addFavorite,
+  addTOCard,
+  removeFavorite,
+  removefromcard
+} from "./redux/action";
 
 // ☕ Menu items data
 const menuItems = [
@@ -28,16 +33,21 @@ const menuItems = [
 const Product = () => {
   const dispatch = useDispatch();
 
-  // ✅ Get cart items from Redux store
+  // ✅ Get cart and favorite items from Redux store
   const cartItems = useSelector((state) => state.cart || []);
+  const favoriteItems = useSelector((state) => state.favorites || []);
 
   const [search, setSearch] = useState("");
-  const [favorites, setFavorites] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   // ✅ Check if item is already in cart
   const isItemInCart = (itemName) => {
     return Array.isArray(cartItems) && cartItems.some((item) => item.name === itemName);
+  };
+
+  // ✅ Check if item is in favorites
+  const isItemInFavorites = (itemId) => {
+    return Array.isArray(favoriteItems) && favoriteItems.some((fav) => fav.id === itemId);
   };
 
   // 🔍 Filter items based on search & category
@@ -47,11 +57,13 @@ const Product = () => {
     return matchesSearch && matchesCategory;
   });
 
-  // ❤️ Toggle favorite
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id]
-    );
+  // ❤️ Toggle favorite (Redux)
+  const toggleFavorite = (item) => {
+    if (isItemInFavorites(item.id)) {
+      dispatch(removeFavorite(item.id));
+    } else {
+      dispatch(addFavorite(item));
+    }
   };
 
   // ➕ Add to cart
@@ -104,6 +116,7 @@ const Product = () => {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
           const itemAdded = isItemInCart(item.name);
+          const itemFavorite = isItemInFavorites(item.id);
 
           return (
             <Animated.View style={styles.card}>
@@ -130,11 +143,11 @@ const Product = () => {
 
               <View style={{ alignItems: "center" }}>
                 <Image source={item.image} style={styles.itemImage} resizeMode="cover" />
-                <TouchableOpacity onPress={() => toggleFavorite(item.id)}>
+                <TouchableOpacity onPress={() => toggleFavorite(item)}>
                   <Ionicons
-                    name={favorites.includes(item.id) ? "heart" : "heart-outline"}
+                    name={itemFavorite ? "heart" : "heart-outline"}
                     size={26}
-                    color={favorites.includes(item.id) ? "red" : "#6F4E37"}
+                    color={itemFavorite ? "red" : "#6F4E37"}
                     style={{ marginTop: 8 }}
                   />
                 </TouchableOpacity>

@@ -144,6 +144,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,               // allows ScrollView to expand vertically
     padding: 20,
     backgroundColor: "#f5f7fa", // light background for soft look
+     paddingBottom: 100, 
   },
   headerImage: {
     height: 180,

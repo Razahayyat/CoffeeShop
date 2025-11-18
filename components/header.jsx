@@ -1,12 +1,17 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router"; // 👈 Import router
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSelector } from "react-redux";
 
 const Header = () => {
-  // 👇 Get cart data from Redux
+  const router = useRouter(); // 👈 Initialize router
   const cartItems = useSelector((state) => state.cart);
   const cartCount = cartItems.length;
+
+  const handleCartPress = () => {
+router.push("/add_to_card"); // ✅ Correct path
+  };
 
   return (
     <View style={styles.header}>
@@ -15,11 +20,14 @@ const Header = () => {
         <Text style={styles.subtitle}>Freshly brewed happiness in every cup</Text>
       </View>
 
-      <TouchableOpacity style={styles.cartContainer}>
+      {/* Cart Icon */}
+      <TouchableOpacity style={styles.cartContainer} onPress={handleCartPress}>
         <Ionicons name="cart-outline" size={28} color="#fff" />
-        <View style={styles.cartBadge}>
-          <Text style={styles.cartText}>{cartCount}</Text>
-        </View>
+        {cartCount > 0 && (
+          <View style={styles.cartBadge}>
+            <Text style={styles.cartText}>{cartCount}</Text>
+          </View>
+        )}
       </TouchableOpacity>
     </View>
   );
